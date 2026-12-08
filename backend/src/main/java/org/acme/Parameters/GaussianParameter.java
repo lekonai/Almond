@@ -38,7 +38,7 @@ public class GaussianParameter extends Parameter {
         for (ModelTerm term : terms) {
             sum += term.evaluate(t);
         }
-        return sum + uncertainty.getMean();
+        return sum;
     }
 
     @Override

@@ -3,6 +3,7 @@ package org.acme.parameters;
 import org.acme.geometry.Point;
 
 public class DiscreteParameter extends Parameter {
+    private static final float LAYER_DEPTH_CM = 10f;
     private final int layers;
 
     public DiscreteParameter(long width, long height, int layers) {
@@ -12,10 +13,15 @@ public class DiscreteParameter extends Parameter {
 
     @Override
     public float read(Point coords) {
-        int x = (int) coords.x();
-        int y = (int) coords.y();
-        int layer = depthToLayer(coords); // map depth/z to [0, layers - 1]
-        return grid.getFloat(x, y, layer);
+        return read(coords, 0f);
+    }
+
+    public float read(Point coords, float depth) {
+        int layer = (int) Math.floor(depth / LAYER_DEPTH_CM);
+        if (layer < 0 || layer >= layers) {
+            throw new IndexOutOfBoundsException("Depth out of range: " + depth);
+        }
+        return grid.getFloat(coords.x(), coords.y(), layer);
     }
 
     @Override
@@ -25,10 +31,5 @@ public class DiscreteParameter extends Parameter {
 
         grid.addi(other.grid);
         this.uncertainty.update(other.uncertainty);
-    }
-
-    private int depthToLayer(Point coords) {
-        // Implement conversion from depth to discrete layer index
-        return 0;
     }
 }

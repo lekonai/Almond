@@ -1,7 +1,6 @@
 package org.acme.parameters;
 
 import java.util.Arrays;
-import org.acme.datastores.Settings;
 import org.acme.geometry.Point;
 import org.nd4j.linalg.api.ndarray.INDArray;
 import org.nd4j.linalg.factory.Nd4j;
@@ -9,8 +8,6 @@ import org.nd4j.linalg.factory.Nd4j;
 public abstract class Parameter {
 
     // Note that the grid is of type INDArray, which comes from java's ND4J (equivalent to NumPy)
-    // Keeping grid size consistent by using size stored in settings
-    protected Settings settings = Settings.instance;
     protected INDArray grid;
     protected Uncertainty uncertainty = new Uncertainty(1, 0); // NOTE default set to mean 1 and 0
                                                                // variance. Is this ok???

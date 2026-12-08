@@ -4,8 +4,8 @@ package org.acme.parameters;
 // parameter? Or the "mean uncertainty"
 
 public class Uncertainty {
-    float mean;
-    float variance;
+    private float mean;
+    private float variance;
 
     public Uncertainty(float m, float v) {
         this.mean = m;

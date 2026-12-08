@@ -9,8 +9,9 @@ public class Settings {
 
     // As we want the user to add or change settings, should make some settings that shouldn't
     // change static?
-    public int x_size;
-    public int y_size;
+    // Default grid size from the system design, in 1 m cells
+    public int x_size = 100;
+    public int y_size = 250;
 
     // NOTE where do we keep a log of changes? Here or in a new class?
 }

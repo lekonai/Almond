@@ -1,29 +1,32 @@
 package org.acme;
 
-import org.acme.systems.*;
-import java.util.ArrayList;
 import java.util.List;
-import org.acme.datastores.*;
-import org.acme.parameters.*;
+import org.acme.parameters.ParameterSet;
+import org.acme.systems.AbstractSystem;
+import org.acme.systems.HydraulicSystem;
+import org.acme.systems.InputSystem;
 
+/** Holds the simulation state and runs each system over it in order. */
 public class Simulation {
-    Settings settings = Settings.instance;
+    private final ParameterSet parameters = new ParameterSet();
+    private final List<AbstractSystem> systems;
 
-    List<Field> fields = new ArrayList<>();
+    public Simulation() {
+        this(List.of(new InputSystem(), new HydraulicSystem()));
+    }
 
-    ParameterSet parameters = new ParameterSet();
+    public Simulation(List<AbstractSystem> systems) {
+        this.systems = List.copyOf(systems);
+    }
 
-    // need to fill out with more systems
-    AbstractSystem[] systems = {new InputSystem(), new HydraulicSystem()};
-
-
-
-    // NOTE do we have step take a specific time frame or let the main class handle that by applying
+    // NOTE do we have step take a specific time frame or let the main class handle
+    // that by applying
     // step many times?
-    // If we have step take a time, then system.step() also needs to be updated to take a time
+    // If we have step take a time, then system.step() also needs to be updated to
+    // take a time
     public void step() {
-        for (AbstractSystem s : systems) {
-            parameters.update(s.step(parameters));
+        for (AbstractSystem system : systems) {
+            parameters.update(system.step(parameters));
         }
     }
 }
