@@ -1,0 +1,36 @@
+package org.acme.systems;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import org.junit.jupiter.api.Test;
+import org.acme.datastores.Settings;
+import org.acme.parameters.ParameterSet;
+import org.junit.jupiter.api.BeforeEach;
+
+class SystemsTest {
+    @BeforeEach
+    void setGridSize() {
+        Settings.instance.x_size = 3;
+        Settings.instance.y_size = 4;
+    }
+
+    @Test
+    void inputSystemUsesFreshBufferEachStep() {
+        assertFreshBuffer(new InputSystem());
+    }
+
+    @Test
+    void hydraulicSystemUsesFreshBufferEachStep() {
+        assertFreshBuffer(new HydraulicSystem());
+    }
+
+    private void assertFreshBuffer(AbstractSystem system) {
+        ParameterSet input = new ParameterSet();
+
+        ParameterSet first = system.step(input);
+        ParameterSet second = system.step(input);
+
+        assertNotSame(input, first);
+        assertNotSame(first, second);
+    }
+}
