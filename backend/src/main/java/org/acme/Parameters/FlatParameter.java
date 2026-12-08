@@ -1,13 +1,24 @@
 package org.acme.parameters;
 
+import org.acme.geometry.Point;
+
 public class FlatParameter extends Parameter {
+    public FlatParameter(long width, long height) {
+        super(width, height);
+    }
+
     @Override
-    public float read() {
-        // NOT implemented
+    public float read(Point coords) {
+        int x = coords.x();
+        int y = coords.y();
+        return grid.getFloat(x, y);
     }
 
     @Override
     public void update(Parameter parameter) {
-        // Check to make sure type is of FlatParameter not just Parameter?
+        FlatParameter other = requireType(parameter, FlatParameter.class);
+        requireSameShape(other);
+        grid.addi(other.grid);
+        this.uncertainty.update(other.uncertainty);
     }
 }
