@@ -4,6 +4,9 @@ import java.util.ArrayList;
 import java.util.List;
 import org.acme.geometry.Point;
 
+/**
+ * GaussianParameter
+ */
 public class GaussianParameter extends Parameter {
 
     public record ModelTerm(float a, float b, float c) {

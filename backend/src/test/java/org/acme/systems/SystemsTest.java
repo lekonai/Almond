@@ -1,11 +1,10 @@
 package org.acme.systems;
 
-import static org.junit.jupiter.api.Assertions.*;
-
-import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.assertNotSame;
 import org.acme.datastores.Settings;
 import org.acme.parameters.ParameterSet;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 class SystemsTest {
     @BeforeEach

@@ -1,13 +1,13 @@
 package org.acme.datastores;
 
-import static org.junit.jupiter.api.Assertions.*;
-
-import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import java.util.ArrayList;
 import java.util.List;
 import org.acme.geometry.BoundingBox;
 import org.acme.geometry.Point;
 import org.acme.management.Grazing;
+import org.junit.jupiter.api.Test;
 
 class FieldTest {
     private final BoundingBox bounds = new BoundingBox(new Point(0, 0), new Point(10, 5));

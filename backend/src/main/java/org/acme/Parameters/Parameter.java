@@ -5,6 +5,9 @@ import org.acme.geometry.Point;
 import org.nd4j.linalg.api.ndarray.INDArray;
 import org.nd4j.linalg.factory.Nd4j;
 
+/**
+ * Parameter
+ */
 public abstract class Parameter {
 
     // Note that the grid is of type INDArray, which comes from java's ND4J (equivalent to NumPy)

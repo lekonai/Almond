@@ -1,9 +1,9 @@
 package org.acme.parameters;
 
-import static org.junit.jupiter.api.Assertions.*;
-
-import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import org.acme.geometry.Point;
+import org.junit.jupiter.api.Test;
 
 class ParameterTest {
     private final Point cell = new Point(1, 2);

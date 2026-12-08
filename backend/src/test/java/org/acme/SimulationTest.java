@@ -1,13 +1,13 @@
 package org.acme;
 
-import static org.junit.jupiter.api.Assertions.*;
-
-import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import java.util.List;
 import org.acme.datastores.Settings;
 import org.acme.parameters.ParameterSet;
 import org.acme.systems.AbstractSystem;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 class SimulationTest {
     @BeforeEach

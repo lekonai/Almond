@@ -5,6 +5,9 @@ import java.util.Map;
 import org.acme.datastores.Settings;
 
 
+/**
+ * ParameterSet
+ */
 public class ParameterSet {
     public static final String TOPOLOGY = "Topology";
     public static final String SURFACE_WATER = "SurfaceWater";

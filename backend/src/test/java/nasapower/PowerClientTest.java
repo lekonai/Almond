@@ -1,8 +1,10 @@
 package nasapower;
 
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.io.TempDir;
-
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.io.IOException;
 import java.net.URI;
 import java.nio.file.Files;
@@ -20,28 +22,28 @@ import java.util.List;
 import java.util.OptionalLong;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-
-import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 /** fake transport for offline tests */
 class PowerClientTest {
 
     static final String MONTHLY_JSON = """
-        {
-          "type": "Feature",
-          "geometry": { "type": "Point", "coordinates": [36.8543, -2.4188, 1123.45] },
-          "properties": { "parameter": {
-            "T2M":         { "202001": 21.5, "202002": 22.1, "202003": -999, "202013": 21.9 },
-            "PRECTOTCORR": { "202001": 3.2,  "202002": 1.1,  "202003": 4.0,  "202013": 2.7 }
-          }},
-          "header": { "title": "NASA/POWER", "fill_value": -999 },
-          "messages": [],
-          "parameters": {
-            "T2M": { "units": "C", "longname": "Temperature at 2 Meters" },
-            "PRECTOTCORR": { "units": "mm/day", "longname": "Precipitation Corrected" }
-          }
-        }
-        """;
+            {
+              "type": "Feature",
+              "geometry": { "type": "Point", "coordinates": [36.8543, -2.4188, 1123.45] },
+              "properties": { "parameter": {
+                "T2M":         { "202001": 21.5, "202002": 22.1, "202003": -999, "202013": 21.9 },
+                "PRECTOTCORR": { "202001": 3.2,  "202002": 1.1,  "202003": 4.0,  "202013": 2.7 }
+              }},
+              "header": { "title": "NASA/POWER", "fill_value": -999 },
+              "messages": [],
+              "parameters": {
+                "T2M": { "units": "C", "longname": "Temperature at 2 Meters" },
+                "PRECTOTCORR": { "units": "mm/day", "longname": "Precipitation Corrected" }
+              }
+            }
+            """;
 
     static final class FakeTransport implements PowerClient.Transport {
         final List<URI> requests = new ArrayList<>();
@@ -51,8 +53,10 @@ class PowerClientTest {
         @Override
         public PowerClient.HttpResult get(URI uri) {
             requests.add(uri);
-            if (!queued.isEmpty()) return queued.poll();
-            if (echoDaily) return ok(dailyJsonFor(uri));
+            if (!queued.isEmpty())
+                return queued.poll();
+            if (echoDaily)
+                return ok(dailyJsonFor(uri));
             return ok(MONTHLY_JSON);
         }
     }
@@ -66,7 +70,8 @@ class PowerClientTest {
     }
 
     static String param(URI uri, String name) {
-        Matcher m = Pattern.compile("[?&]" + name + "=([^&]*)").matcher(uri.getRawQuery() == null ? "" : "?" + uri.getRawQuery());
+        Matcher m = Pattern.compile("[?&]" + name + "=([^&]*)")
+                .matcher(uri.getRawQuery() == null ? "" : "?" + uri.getRawQuery());
         return m.find() ? m.group(1) : null;
     }
 
@@ -77,7 +82,8 @@ class PowerClientTest {
         LocalDate end = LocalDate.parse(param(uri, "end"), f);
         StringBuilder sb = new StringBuilder();
         for (LocalDate d = start; !d.isAfter(end); d = d.plusDays(1)) {
-            if (sb.length() > 0) sb.append(',');
+            if (sb.length() > 0)
+                sb.append(',');
             sb.append('"').append(d.format(f)).append("\":").append(d.getDayOfMonth());
         }
         return "{\"geometry\":{\"coordinates\":[0,0,10]},\"properties\":{\"parameter\":{\"T2M\":{"
@@ -85,10 +91,8 @@ class PowerClientTest {
     }
 
     static PowerClient.Builder client(FakeTransport t) {
-        return PowerClient.builder()
-                .transport(t)
-                .sleeper(d -> {})
-                .clock(Clock.fixed(java.time.Instant.parse("2026-11-28T12:00:00Z"), ZoneOffset.UTC));
+        return PowerClient.builder().transport(t).sleeper(d -> {
+        }).clock(Clock.fixed(java.time.Instant.parse("2026-11-28T12:00:00Z"), ZoneOffset.UTC));
     }
 
     // ------------------------------------------------------------- parsing
@@ -96,7 +100,8 @@ class PowerClientTest {
     @Test
     void monthlyParsesValuesSkipsFillAndSeparatesAnnual() {
         FakeTransport t = new FakeTransport();
-        PowerData<YearMonth> d = client(t).build().monthly(-2.41875, 36.85425, 2020, 2020, "T2M", "PRECTOTCORR");
+        PowerData<YearMonth> d =
+                client(t).build().monthly(-2.41875, 36.85425, 2020, 2020, "T2M", "PRECTOTCORR");
 
         assertEquals(21.5, d.get("T2M", YearMonth.of(2020, 1)).getAsDouble());
         assertTrue(d.get("T2M", YearMonth.of(2020, 3)).isEmpty(), "-999 should be dropped");
@@ -156,7 +161,8 @@ class PowerClientTest {
         assertEquals("20200101", param(t.requests.get(0), "start"));
         assertEquals("20201231", param(t.requests.get(0), "end"));
         assertEquals("20210101", param(t.requests.get(1), "start"));
-        assertEquals(start.datesUntil(end.plusDays(1)).count(), d.series("T2M").size(), "no gaps or overlaps");
+        assertEquals(start.datesUntil(end.plusDays(1)).count(), d.series("T2M").size(),
+                "no gaps or overlaps");
         assertEquals(15.0, d.get("T2M", LocalDate.of(2021, 7, 15)).getAsDouble());
         assertEquals("/api/temporal/daily/point", t.requests.get(0).getPath());
     }
@@ -165,7 +171,8 @@ class PowerClientTest {
     void shortDailyRangeIsOneRequest() {
         FakeTransport t = new FakeTransport();
         t.echoDaily = true;
-        client(t).build().daily(0, 0, LocalDate.of(2024, 1, 1), LocalDate.of(2024, 12, 31), "T2M"); // 366 days
+        client(t).build().daily(0, 0, LocalDate.of(2024, 1, 1), LocalDate.of(2024, 12, 31), "T2M"); // 366
+                                                                                                    // days
         assertEquals(1, t.requests.size());
     }
 
@@ -196,7 +203,8 @@ class PowerClientTest {
     @Test
     void givesUpAfterMaxRetries() {
         FakeTransport t = new FakeTransport();
-        for (int i = 0; i < 10; i++) t.queued.add(status(429));
+        for (int i = 0; i < 10; i++)
+            t.queued.add(status(429));
         PowerApiException e = assertThrows(PowerApiException.class,
                 () -> client(t).maxRetries(2).build().monthly(0, 0, 2020, 2020, "T2M"));
         assertEquals(429, e.statusCode());
@@ -218,10 +226,12 @@ class PowerClientTest {
     void retriesNetworkErrors() {
         int[] calls = {0};
         PowerClient.Transport flaky = uri -> {
-            if (calls[0]++ == 0) throw new IOException("connection reset");
+            if (calls[0]++ == 0)
+                throw new IOException("connection reset");
             return ok(MONTHLY_JSON);
         };
-        PowerClient c = PowerClient.builder().transport(flaky).sleeper(d -> {}).build();
+        PowerClient c = PowerClient.builder().transport(flaky).sleeper(d -> {
+        }).build();
         assertNotNull(c.monthly(0, 0, 2020, 2020, "T2M"));
         assertEquals(2, calls[0]);
     }
@@ -273,10 +283,11 @@ class PowerClientTest {
         assertThrows(IllegalArgumentException.class, () -> c.monthly(0, 0, 2021, 2020, "T2M"));
         assertThrows(IllegalArgumentException.class, () -> c.monthly(0, 0, 1970, 2020, "T2M"));
         assertThrows(IllegalArgumentException.class, () -> c.monthly(0, 0, 2020, 2020));
-        assertThrows(IllegalArgumentException.class, () -> c.monthly(0, 0, 2020, 2020,
-                java.util.stream.IntStream.range(0, 21).mapToObj(i -> "P" + i).toArray(String[]::new)));
-        assertThrows(IllegalArgumentException.class, () -> c.daily(0, 0,
-                LocalDate.of(2020, 2, 1), LocalDate.of(2020, 1, 1), "T2M"));
+        assertThrows(IllegalArgumentException.class,
+                () -> c.monthly(0, 0, 2020, 2020, java.util.stream.IntStream.range(0, 21)
+                        .mapToObj(i -> "P" + i).toArray(String[]::new)));
+        assertThrows(IllegalArgumentException.class,
+                () -> c.daily(0, 0, LocalDate.of(2020, 2, 1), LocalDate.of(2020, 1, 1), "T2M"));
         assertTrue(t.requests.isEmpty());
     }
 
@@ -284,6 +295,7 @@ class PowerClientTest {
     void responseWithoutDataIsAnError() {
         FakeTransport t = new FakeTransport();
         t.queued.add(ok("{\"messages\":[\"No data\"],\"properties\":{}}"));
-        assertThrows(PowerApiException.class, () -> client(t).build().monthly(0, 0, 2020, 2020, "T2M"));
+        assertThrows(PowerApiException.class,
+                () -> client(t).build().monthly(0, 0, 2020, 2020, "T2M"));
     }
 }

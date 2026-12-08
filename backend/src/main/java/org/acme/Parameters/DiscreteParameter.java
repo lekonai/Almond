@@ -2,6 +2,9 @@ package org.acme.parameters;
 
 import org.acme.geometry.Point;
 
+/**
+ * DiscreteParameter
+ */
 public class DiscreteParameter extends Parameter {
     private static final float LAYER_DEPTH_CM = 10f;
     private final int layers;

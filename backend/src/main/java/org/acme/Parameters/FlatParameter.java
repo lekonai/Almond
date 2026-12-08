@@ -2,6 +2,9 @@ package org.acme.parameters;
 
 import org.acme.geometry.Point;
 
+/**
+ * FlatParameter
+ */
 public class FlatParameter extends Parameter {
     public FlatParameter(long width, long height) {
         super(width, height);

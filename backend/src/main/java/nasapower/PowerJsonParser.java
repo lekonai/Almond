@@ -1,8 +1,5 @@
 package nasapower;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-
 import java.time.LocalDate;
 import java.time.YearMonth;
 import java.time.format.DateTimeFormatter;
@@ -11,9 +8,12 @@ import java.util.Map;
 import java.util.NavigableMap;
 import java.util.TreeMap;
 import java.util.function.BiConsumer;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 
 /**
  * Turns POWER's GeoJSON response into a {@link PowerData}. The shape is:
+ * 
  * <pre>
  * { "geometry":   { "coordinates": [lon, lat, elevation] },
  *   "properties": { "parameter": { "T2M": { "20200101": 4.2, ... }, ... } },
@@ -29,14 +29,16 @@ final class PowerJsonParser {
 
     static PowerData<LocalDate> parseDaily(String json) {
         return parse(json, (key, sink) -> {
-            if (key.length() != 8) throw new PowerApiException("Unexpected daily key: " + key);
+            if (key.length() != 8)
+                throw new PowerApiException("Unexpected daily key: " + key);
             sink.accept(LocalDate.parse(key, DAY), null);
         });
     }
 
     static PowerData<YearMonth> parseMonthly(String json) {
         return parse(json, (key, sink) -> {
-            if (key.length() != 6) throw new PowerApiException("Unexpected monthly key: " + key);
+            if (key.length() != 6)
+                throw new PowerApiException("Unexpected monthly key: " + key);
             int year = Integer.parseInt(key.substring(0, 4));
             int month = Integer.parseInt(key.substring(4, 6));
             if (month == 13) {
@@ -48,11 +50,11 @@ final class PowerJsonParser {
     }
 
     /**
-     * keyParser receives a raw key and calls sink with either (time, null) for a
-     * normal value or (null, year) for an annual value.
+     * keyParser receives a raw key and calls sink with either (time, null) for a normal value or
+     * (null, year) for an annual value.
      */
-    private static <K extends Comparable<? super K>> PowerData<K> parse(
-            String json, BiConsumer<String, BiConsumer<K, Integer>> keyParser) {
+    private static <K extends Comparable<? super K>> PowerData<K> parse(String json,
+            BiConsumer<String, BiConsumer<K, Integer>> keyParser) {
         JsonNode root;
         try {
             root = MAPPER.readTree(json);
@@ -82,21 +84,25 @@ final class PowerJsonParser {
 
             for (Map.Entry<String, JsonNode> v : p.getValue().properties()) {
                 double value = v.getValue().asDouble(fill);
-                if (isMissing(value, fill)) continue;
+                if (isMissing(value, fill))
+                    continue;
                 keyParser.accept(v.getKey(), (time, year) -> {
-                    if (time != null) values.put(time, value);
-                    else yearly.put(year, value);
+                    if (time != null)
+                        values.put(time, value);
+                    else
+                        yearly.put(year, value);
                 });
             }
             series.put(p.getKey(), values);
-            if (!yearly.isEmpty()) annual.put(p.getKey(), yearly);
+            if (!yearly.isEmpty())
+                annual.put(p.getKey(), yearly);
         }
 
         Map<String, PowerData.ParameterInfo> info = new LinkedHashMap<>();
-        root.path("parameters").properties().forEach(e -> info.put(e.getKey(),
-                new PowerData.ParameterInfo(
-                        e.getValue().path("units").asText(""),
-                        e.getValue().path("longname").asText(""))));
+        root.path("parameters").properties()
+                .forEach(e -> info.put(e.getKey(),
+                        new PowerData.ParameterInfo(e.getValue().path("units").asText(""),
+                                e.getValue().path("longname").asText(""))));
 
         return new PowerData<>(lat, lon, elev, series, info, annual);
     }

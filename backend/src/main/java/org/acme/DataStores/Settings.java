@@ -1,5 +1,8 @@
 package org.acme.datastores;
 
+/**
+ * Settings
+ */
 public class Settings {
     // Creating a static instance so that we can reference settings in each class without creating a
     // new object

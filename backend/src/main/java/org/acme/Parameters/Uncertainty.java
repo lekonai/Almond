@@ -3,6 +3,9 @@ package org.acme.parameters;
 // NOTE what does uncertainty mean actually mean? Is it the average of all datapoints in the
 // parameter? Or the "mean uncertainty"
 
+/**
+ * Uncertainty
+ */
 public class Uncertainty {
     private float mean;
     private float variance;

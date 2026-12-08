@@ -1,8 +1,8 @@
 package nasapower;
 
 /**
- * These are some common POWER parameter codes for agriculture.
- * Full list of valid codes here: https://power.larc.nasa.gov/parameters/
+ * These are some common POWER parameter codes for agriculture. Full list of valid codes here:
+ * https://power.larc.nasa.gov/parameters/
  */
 public final class Parameters {
     private Parameters() {}

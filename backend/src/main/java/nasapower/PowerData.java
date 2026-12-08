@@ -13,16 +13,17 @@ import java.util.TreeSet;
 /**
  * The parsed result of a POWER request.
  *
- * @param <K> the time key: {@link java.time.LocalDate} for daily data,
- *            {@link java.time.YearMonth} for monthly data.
+ * @param <K> the time key: {@link java.time.LocalDate} for daily data, {@link java.time.YearMonth}
+ *        for monthly data.
  *
- * Missing values (POWER's -999 fill value) are never stored, so you don't have
- * to filter them yourself: a missing value just isn't in the map.
+ *        Missing values (POWER's -999 fill value) are never stored, so you don't have to filter
+ *        them yourself: a missing value just isn't in the map.
  */
 public final class PowerData<K extends Comparable<? super K>> {
 
     /** Metadata POWER gives for each parameter. */
-    public record ParameterInfo(String units, String longName) {}
+    public record ParameterInfo(String units, String longName) {
+    }
 
     /** One time step with every requested parameter present. */
     public record Row<K>(K time, Map<String, Double> values) {
@@ -43,9 +44,8 @@ public final class PowerData<K extends Comparable<? super K>> {
     private final Map<String, Map<Integer, Double>> annual;
 
     PowerData(double latitude, double longitude, double elevationMetres,
-              Map<String, NavigableMap<K, Double>> series,
-              Map<String, ParameterInfo> info,
-              Map<String, Map<Integer, Double>> annual) {
+            Map<String, NavigableMap<K, Double>> series, Map<String, ParameterInfo> info,
+            Map<String, Map<Integer, Double>> annual) {
         this.latitude = latitude;
         this.longitude = longitude;
         this.elevationMetres = elevationMetres;
@@ -54,10 +54,18 @@ public final class PowerData<K extends Comparable<? super K>> {
         this.annual = annual;
     }
 
-    public double latitude() { return latitude; }
-    public double longitude() { return longitude; }
+    public double latitude() {
+        return latitude;
+    }
+
+    public double longitude() {
+        return longitude;
+    }
+
     /** Elevation of the POWER grid cell (may be NaN if not reported). */
-    public double elevationMetres() { return elevationMetres; }
+    public double elevationMetres() {
+        return elevationMetres;
+    }
 
     /** Parameter codes present in this result, e.g. "T2M". */
     public Set<String> parameters() {
@@ -73,8 +81,8 @@ public final class PowerData<K extends Comparable<? super K>> {
     public NavigableMap<K, Double> series(String parameter) {
         NavigableMap<K, Double> s = series.get(parameter);
         if (s == null) {
-            throw new IllegalArgumentException("Parameter not in response: " + parameter
-                    + " (have " + series.keySet() + ")");
+            throw new IllegalArgumentException(
+                    "Parameter not in response: " + parameter + " (have " + series.keySet() + ")");
         }
         return Collections.unmodifiableNavigableMap(s);
     }
@@ -86,27 +94,27 @@ public final class PowerData<K extends Comparable<? super K>> {
     }
 
     /**
-     * Annual values (POWER's month "13" / ANN column) for monthly requests,
-     * keyed by year. Empty for daily data.
+     * Annual values (POWER's month "13" / ANN column) for monthly requests, keyed by year. Empty
+     * for daily data.
      */
     public Map<Integer, Double> annual(String parameter) {
         return Collections.unmodifiableMap(annual.getOrDefault(parameter, Map.of()));
     }
 
     /**
-     * Time steps where every parameter has a value, in order. This is usually
-     * what a simulation wants: one row per day or month, nothing missing.
+     * Time steps where every parameter has a value, in order. This is usually what a simulation
+     * wants: one row per day or month, nothing missing.
      */
     public List<Row<K>> completeRows() {
         TreeSet<K> times = new TreeSet<>();
         series.values().forEach(s -> times.addAll(s.keySet()));
         List<Row<K>> rows = new java.util.ArrayList<>();
-        outer:
-        for (K t : times) {
+        outer: for (K t : times) {
             Map<String, Double> values = new LinkedHashMap<>();
             for (var e : series.entrySet()) {
                 Double v = e.getValue().get(t);
-                if (v == null) continue outer;
+                if (v == null)
+                    continue outer;
                 values.put(e.getKey(), v);
             }
             rows.add(new Row<>(t, Collections.unmodifiableMap(values)));
