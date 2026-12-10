@@ -3,9 +3,9 @@ package org.acme;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import java.util.List;
-import org.acme.temp.datastores.Settings;
-import org.acme.temp.parameters.ParameterSet;
-import org.acme.temp.systems.AbstractSystem;
+import org.acme.datastores.Settings;
+import org.acme.parameters.ParameterSet;
+import org.acme.systems.AbstractSystem;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

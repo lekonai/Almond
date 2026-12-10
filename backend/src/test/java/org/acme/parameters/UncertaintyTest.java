@@ -1,7 +1,6 @@
 package org.acme.parameters;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import org.acme.temp.parameters.Uncertainty;
 import org.junit.jupiter.api.Test;
 
 class UncertaintyTest {

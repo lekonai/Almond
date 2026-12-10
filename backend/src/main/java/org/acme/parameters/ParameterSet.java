@@ -1,8 +1,8 @@
-package org.acme.temp.parameters;
+package org.acme.parameters;
 
 import java.util.HashMap;
 import java.util.Map;
-import org.acme.temp.datastores.Settings;
+import org.acme.datastores.Settings;
 
 
 /**

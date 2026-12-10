@@ -1,4 +1,4 @@
-package org.acme.temp.datastores;
+package org.acme.datastores;
 
 /**
  * Plant
@@ -14,5 +14,5 @@ package org.acme.temp.datastores;
  * @param cropYield
  */
 public record Plant(int id, double nutrientUptake, double rootGrowth, SeasonalData seasonalData,
-        double cropYield) {
+                double cropYield) {
 }

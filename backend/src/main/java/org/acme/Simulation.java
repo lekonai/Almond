@@ -1,10 +1,10 @@
 package org.acme;
 
 import java.util.List;
-import org.acme.temp.parameters.ParameterSet;
-import org.acme.temp.systems.AbstractSystem;
-import org.acme.temp.systems.HydraulicSystem;
-import org.acme.temp.systems.InputSystem;
+import org.acme.parameters.ParameterSet;
+import org.acme.systems.AbstractSystem;
+import org.acme.systems.HydraulicSystem;
+import org.acme.systems.InputSystem;
 
 /** Holds the simulation state and runs each system over it in order. */
 public class Simulation {

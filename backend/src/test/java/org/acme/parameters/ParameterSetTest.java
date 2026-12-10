@@ -4,12 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import org.acme.temp.datastores.Settings;
-import org.acme.temp.parameters.FlatParameter;
-import org.acme.temp.parameters.GaussianParameter;
-import org.acme.temp.parameters.Parameter;
-import org.acme.temp.parameters.ParameterSet;
-import org.acme.temp.parameters.Uncertainty;
+import org.acme.datastores.Settings;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

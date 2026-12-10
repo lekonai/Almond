@@ -7,10 +7,6 @@ import java.util.List;
 import org.acme.geometry.BoundingBox;
 import org.acme.geometry.Point;
 import org.acme.management.Grazing;
-import org.acme.temp.datastores.Animal;
-import org.acme.temp.datastores.Field;
-import org.acme.temp.datastores.Plant;
-import org.acme.temp.datastores.SeasonalData;
 import org.junit.jupiter.api.Test;
 
 class FieldTest {

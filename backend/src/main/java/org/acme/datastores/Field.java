@@ -1,4 +1,4 @@
-package org.acme.temp.datastores;
+package org.acme.datastores;
 
 import java.util.List;
 import org.acme.geometry.BoundingBox;

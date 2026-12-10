@@ -1,5 +1,6 @@
-package org.acme.temp.systems;
+package org.acme.systems;
 
+import org.acme.parameters.ParameterSet;
 import org.acme.temp.parameters.*;
 
 public abstract class AbstractSystem {

@@ -1,8 +1,9 @@
-package org.acme.temp.systems;
+package org.acme.systems;
 
-import org.acme.temp.parameters.ParameterSet;
+import org.acme.parameters.ParameterSet;
+import org.acme.temp.parameters.*;
 
-public class HydraulicSystem extends AbstractSystem {
+public class InputSystem extends AbstractSystem {
     @Override
     public ParameterSet step(ParameterSet parameters) {
         // Physics-specific logic

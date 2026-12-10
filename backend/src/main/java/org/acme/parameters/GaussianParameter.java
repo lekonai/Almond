@@ -1,4 +1,4 @@
-package org.acme.temp.parameters;
+package org.acme.parameters;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -1,11 +1,8 @@
 package org.acme.systems;
 
 import static org.junit.jupiter.api.Assertions.assertNotSame;
-import org.acme.temp.datastores.Settings;
-import org.acme.temp.parameters.ParameterSet;
-import org.acme.temp.systems.AbstractSystem;
-import org.acme.temp.systems.HydraulicSystem;
-import org.acme.temp.systems.InputSystem;
+import org.acme.datastores.Settings;
+import org.acme.parameters.ParameterSet;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
