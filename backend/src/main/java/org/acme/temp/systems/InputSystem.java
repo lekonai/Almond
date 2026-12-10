@@ -1,6 +1,6 @@
-package org.acme.systems;
+package org.acme.temp.systems;
 
-import org.acme.parameters.*;
+import org.acme.temp.parameters.*;
 
 public class InputSystem extends AbstractSystem {
     @Override

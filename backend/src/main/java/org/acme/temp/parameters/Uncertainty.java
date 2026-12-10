@@ -1,4 +1,4 @@
-package org.acme.parameters;
+package org.acme.temp.parameters;
 
 // NOTE what does uncertainty mean actually mean? Is it the average of all datapoints in the
 // parameter? Or the "mean uncertainty"

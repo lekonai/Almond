@@ -1,6 +1,6 @@
-package org.acme.systems;
+package org.acme.temp.systems;
 
-import org.acme.parameters.*;
+import org.acme.temp.parameters.*;
 
 public abstract class AbstractSystem {
     // Function should take a set of input parameters and return what needs to change in the form of

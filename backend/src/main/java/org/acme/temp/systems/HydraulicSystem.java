@@ -1,6 +1,6 @@
-package org.acme.systems;
+package org.acme.temp.systems;
 
-import org.acme.parameters.ParameterSet;
+import org.acme.temp.parameters.ParameterSet;
 
 public class HydraulicSystem extends AbstractSystem {
     @Override

@@ -1,4 +1,4 @@
-package org.acme.parameters;
+package org.acme.temp.parameters;
 
 import java.util.Arrays;
 import org.acme.geometry.Point;

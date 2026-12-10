@@ -3,6 +3,9 @@ package org.acme.parameters;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import org.acme.geometry.Point;
+import org.acme.temp.parameters.DiscreteParameter;
+import org.acme.temp.parameters.FlatParameter;
+import org.acme.temp.parameters.GaussianParameter;
 import org.junit.jupiter.api.Test;
 
 class ParameterTest {

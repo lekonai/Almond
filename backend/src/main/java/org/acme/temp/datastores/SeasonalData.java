@@ -1,4 +1,4 @@
-package org.acme.datastores;
+package org.acme.temp.datastores;
 
 /**
  * SeasonalData
